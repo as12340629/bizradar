@@ -11,4 +11,10 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
+  // /api 로 시작하는 요청은 스프링 서버로 보낸다
+  server: {
+    proxy: {
+      '/api': 'http://localhost:8080',
+    },
+  },
 })
